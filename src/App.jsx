@@ -8,7 +8,7 @@ function App() {
   const [foods, setFoods] = useState([])
 const [loadingFoods, setLoadingFoods] = useState(true)
 useEffect(() => {
-  fetch('http://localhost:5000/api/foods')
+  fetch('https://foodie-backend-sai.onrender.com/api/foods')
     .then(response => response.json())
     .then(data => {
       setFoods(data)
@@ -77,7 +77,7 @@ async function clearOrders() {
 
 try {
   const response = await fetch(
-    'http://localhost:5000/api/orders',
+    'https://foodie-backend-sai.onrender.com/api/orders',
     {
       method: 'DELETE',
       headers: {
@@ -102,7 +102,7 @@ try {
 async function fetchAdminOrders(token) {
   try {
     const response = await fetch(
-      'http://localhost:5000/api/orders',
+      'https://foodie-backend-sai.onrender.com/api/orders',
       {
         headers: {
           Authorization: `Bearer ${token}`
@@ -125,7 +125,7 @@ async function fetchAdminOrders(token) {
 async function handleAdminLogin() {
   try {
     const response = await fetch(
-      'http://localhost:5000/api/admin/login',
+      'https://foodie-backend-sai.onrender.com/api/admin/login',
       {
         method: 'POST',
         headers: {
@@ -223,7 +223,7 @@ async function deleteOrder(orderId) {
 
   try {
 const response = await fetch(
-  `http://localhost:5000/api/orders/${orderId}`,
+  `https://foodie-backend-sai.onrender.com/api/orders/${orderId}`,
   {
     method: 'DELETE',
     headers: {
@@ -250,7 +250,7 @@ const response = await fetch(
 async function updateOrderStatus(orderId, newStatus) {
   try {
     const response = await fetch(
-      `http://localhost:5000/api/orders/${orderId}`,
+      `https://foodie-backend-sai.onrender.com/api/orders/${orderId}`,
       {
         method: 'PUT',
 headers: {
@@ -301,7 +301,7 @@ headers: {
 
   try {
 const response = await fetch(
-  `http://localhost:5000/api/foods/${foodId}`,
+  `https://foodie-backend-sai.onrender.com/api/foods/${foodId}`,
   {
     method: 'DELETE',
     headers: {
@@ -365,7 +365,7 @@ async function updateFood() {
 
   try {
     const response = await fetch(
-      `http://localhost:5000/api/foods/${editingFoodId}`,
+      `https://foodie-backend-sai.onrender.com/api/foods/${editingFoodId}`,
       {
         method: 'PUT',
 headers: {
@@ -429,7 +429,7 @@ headers: {
   }
 
   try {
-    const response = await fetch('http://localhost:5000/api/foods', {
+    const response = await fetch('https://foodie-backend-sai.onrender.com/api/foods', {
       method: 'POST',
 headers: {
   'Content-Type': 'application/json',
@@ -534,7 +534,7 @@ async function placeOrder() {
   }
 
   try {
-    const response = await fetch('http://localhost:5000/api/orders', {
+    const response = await fetch('https://foodie-backend-sai.onrender.com/api/orders', {
       method: 'POST',
 headers: {
   'Content-Type': 'application/json'
